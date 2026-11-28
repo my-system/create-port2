@@ -1,0 +1,261 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-serif: var(--font-instrument-serif), "Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-plus-jakarta-sans), "Plus Jakarta Sans", Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-obsidian: #0A0A0B;
+  --color-charcoal: #121214;
+  --color-ink: #F4F1EA;
+  --color-ink-muted: #9A968E;
+  --color-amber: #D98A3C;
+  --color-copper: #C26D2D;
+  --color-rec: #E5484D;
+}
+
+:root {
+  --bg-obsidian: #0A0A0B;
+  --bg-charcoal: #121214;
+  --border-hairline: rgba(255, 255, 255, 0.09);
+  --ink-primary: #F4F1EA;
+  --ink-secondary: #9A968E;
+  --accent-amber: #D98A3C;
+  --accent-copper: #C26D2D;
+  --accent-rec: #E5484D;
+  --ease-optical: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html {
+  background-color: var(--bg-obsidian);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  scroll-behavior: auto;
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--bg-obsidian);
+  color: var(--ink-primary);
+  overflow-x: clip;
+  min-height: 100dvh;
+}
+
+html.intro-locked,
+body.intro-locked {
+  overflow: hidden !important;
+  height: 100dvh;
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.ease-optical {
+  transition-timing-function: var(--ease-optical);
+}
+
+/* Masked editorial line reveal */
+.reveal-mask {
+  overflow: hidden;
+  display: inline-block;
+  vertical-align: bottom;
+}
+
+.reveal-line {
+  display: inline-block;
+  transform: translateY(108%);
+  opacity: 0;
+  transition:
+    transform 1.05s var(--ease-optical),
+    opacity 0.85s var(--ease-optical);
+  will-change: transform, opacity;
+}
+
+.reveal-line.is-visible {
+  transform: translateY(0%);
+  opacity: 1;
+}
+
+/* Horizontal anamorphic amber glint across focus lock */
+@keyframes anamorphicSweep {
+  0% {
+    transform: translateX(-115%) scaleX(0.6);
+    opacity: 0;
+  }
+  28% {
+    opacity: 0.9;
+  }
+  70% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translateX(115%) scaleX(1.1);
+    opacity: 0;
+  }
+}
+
+.anamorphic-glint {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(217, 138, 60, 0.08) 25%,
+    rgba(255, 228, 192, 0.82) 50%,
+    rgba(217, 138, 60, 0.1) 75%,
+    transparent 100%
+  );
+  filter: blur(1.2px);
+  animation: anamorphicSweep 1.25s var(--ease-optical) forwards;
+}
+
+@keyframes recPulse {
+  0%, 100% {
+    opacity: 1;
+    box-shadow: 0 0 8px rgba(229, 72, 77, 0.7);
+  }
+  50% {
+    opacity: 0.25;
+    box-shadow: 0 0 2px rgba(229, 72, 77, 0.2);
+  }
+}
+
+.animate-rec-dot {
+  animation: recPulse 1.4s ease-in-out infinite;
+}
+
+@keyframes focusTriggerPulse {
+  0%, 100% {
+    border-color: rgba(244, 241, 234, 0.24);
+    box-shadow: 0 0 0 0 rgba(217, 138, 60, 0);
+  }
+  50% {
+    border-color: rgba(217, 138, 60, 0.55);
+    box-shadow: 0 0 28px -8px rgba(217, 138, 60, 0.35);
+  }
+}
+
+.animate-focus-trigger {
+  animation: focusTriggerPulse 2.8s ease-in-out infinite;
+}
+
+/* Clapperboard diagonal monochrome & warm ivory stripes */
+.clapper-stripes {
+  background-image: repeating-linear-gradient(
+    -52deg,
+    #F4F1EA 0px,
+    #F4F1EA 18px,
+    #111113 18px,
+    #111113 38px
+  );
+}
+
+.clapper-stripes-lower {
+  background-image: repeating-linear-gradient(
+    52deg,
+    #F4F1EA 0px,
+    #F4F1EA 18px,
+    #111113 18px,
+    #111113 38px
+  );
+}
+
+/* Filmstrip hidden scrollbar */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Custom subtle scrollbar for modal & page */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0A0A0B;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(244, 241, 234, 0.14);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(217, 138, 60, 0.45);
+}
+
+/* Hairline border helper */
+.border-hairline {
+  border-color: var(--border-hairline);
+}
+
+/* Fine 35mm silver-halide grain shimmer (pure GPU compositor translate3d on -inset-16 layer) */
+@keyframes filmGrainShift {
+  0% { transform: translate3d(0px, 0px, 0); }
+  20% { transform: translate3d(-26px, 18px, 0); }
+  40% { transform: translate3d(34px, -22px, 0); }
+  60% { transform: translate3d(-18px, -36px, 0); }
+  80% { transform: translate3d(28px, 24px, 0); }
+  100% { transform: translate3d(0px, 0px, 0); }
+}
+
+.film-grain-animate {
+  animation: filmGrainShift 0.56s steps(1, end) infinite;
+}
+
+/* Aged 35mm Film Damage jittery gate weave & projector flicker */
+@keyframes filmDamageGateJitter {
+  0% { transform: translate3d(0px, 0px, 0); opacity: 0.72; }
+  14% { transform: translate3d(-34px, 22px, 0); opacity: 0.96; }
+  29% { transform: translate3d(29px, -27px, 0); opacity: 0.62; }
+  43% { transform: translate3d(-21px, -38px, 0); opacity: 1; }
+  58% { transform: translate3d(37px, 19px, 0); opacity: 0.68; }
+  74% { transform: translate3d(-41px, -11px, 0); opacity: 0.94; }
+  88% { transform: translate3d(18px, 35px, 0); opacity: 0.65; }
+  100% { transform: translate3d(0px, 0px, 0); opacity: 0.72; }
+}
+
+@keyframes filmDamageExposureFlicker {
+  0% { opacity: 0.22; }
+  14% { opacity: 0.68; }
+  26% { opacity: 0.18; }
+  42% { opacity: 0.56; }
+  54% { opacity: 0.85; }
+  66% { opacity: 0.24; }
+  80% { opacity: 0.62; }
+  92% { opacity: 0.16; }
+  100% { opacity: 0.22; }
+}
+
+.film-damage-jitter {
+  animation: filmDamageGateJitter 0.56s steps(1, end) infinite;
+}
+
+.film-damage-flicker-wash {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(244, 232, 206, 0.045) 0%,
+    rgba(217, 138, 60, 0.025) 52%,
+    rgba(5, 5, 6, 0.26) 100%
+  );
+  animation: filmDamageExposureFlicker 0.64s steps(1, end) infinite;
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .animate-rec-dot,
+  .animate-focus-trigger,
+  .anamorphic-glint,
+  .film-grain-animate,
+  .film-damage-jitter,
+  .film-damage-flicker-wash {
+    animation: none !important;
+  }
+  .reveal-line {
+    transition-duration: 0.2s !important;
+  }
+  [data-testid='filmstrip-reel'] {
+    filter: none !important;
+  }
+}
